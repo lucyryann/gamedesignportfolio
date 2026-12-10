@@ -87,9 +87,10 @@
     .project-label { margin-bottom: 0.5rem; color: var(--accent); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
     .project h3 { margin-bottom: 0.35rem; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.035em; }
     .project-copy > p { max-width: 680px; color: var(--muted); }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
     .frame { overflow: hidden; border-top: 1px solid var(--line); background: #0b0c10; }
     .frame iframe { display: block; width: 100%; height: 600px; border: 0; }
-    .frame.match iframe { height: 500px; }
+    .frame.match iframe { height: 800px; }
     .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr); gap: 3rem; }
     .about-grid p { color: var(--muted); }
     .note { padding: 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); font-size: 0.92rem; }
@@ -103,7 +104,7 @@
       section { padding: 3.5rem 0; }
       .about-grid { grid-template-columns: 1fr; gap: 1rem; }
       .frame iframe { height: 520px; }
-      .frame.match iframe { height: 440px; }
+      .frame.match iframe { height: 700px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -155,6 +156,9 @@
               <div class="project-label">Interactive experiment</div>
               <h3>Match</h3>
               <p>An interactive sketch made with OpenProcessing.</p>
+              <div class="project-actions">
+                <a class="button" href="https://openprocessing.org/sketch/2800845" target="_blank" rel="noopener noreferrer">Open sketch in a new tab</a>
+              </div>
             </div>
             <div class="frame match">
               <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Explore Match, an OpenProcessing sketch" allowfullscreen loading="lazy"></iframe>
