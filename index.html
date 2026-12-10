@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2efe7">
-  <meta name="description" content="Lucy Imhoff's game design portfolio, featuring games and OpenProcessing experiments.">
-  <title>Lucy Imhoff — Game Design Portfolio</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Lucy Imhoff's student game portfolio.">
+  <title>Lucy Imhoff-Portfolio</title>
   <style>
     :root {
-      --paper: #f2efe7;
-      --ink: #171714;
-      --muted: #69685f;
-      --blue: #2d57d2;
-      --red: #e34b35;
-      --yellow: #eedb61;
-      --line: #bbb8ab;
+      color-scheme: light;
+      --background: #fff;
+      --surface: #f5f5f5;
+      --text: #171717;
+      --muted: #626262;
+      --border: #dedede;
       --content: 1120px;
     }
 
@@ -22,198 +21,63 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: linear-gradient(rgba(23,23,20,.035) 1px, transparent 1px), var(--paper);
-      background-size: 100% 28px;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.55;
     }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #315dcc; outline-offset: 4px; }
     .wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
-    .eyebrow, nav, .brand, .project-meta, .button, .slot-label, footer, .image-note {
-      font-family: Arial, Helvetica, sans-serif;
-    }
 
-    header { border-bottom: 2px solid var(--ink); }
+    header { border-bottom: 1px solid var(--border); }
     .topbar {
-      min-height: 82px;
+      min-height: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 2rem;
     }
-    .brand {
-      font-size: 1.05rem;
-      font-weight: 900;
-      text-decoration: none;
-      letter-spacing: -.04em;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 1.8rem; }
-    nav a {
-      font-size: .82rem;
-      font-weight: 800;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 5px;
-    }
-    nav a:hover { color: var(--blue); }
+    .brand { font-weight: 700; text-decoration: none; }
+    nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    nav a:hover { color: var(--text); text-decoration: underline; }
 
-    .hero {
-      min-height: 420px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      align-items: end;
-      gap: 2rem;
-      padding-block: 4rem;
-      border-bottom: 2px solid var(--ink);
-    }
-    .eyebrow {
-      margin: 0 0 1rem;
-      font-size: .76rem;
-      font-weight: 900;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, p { margin-top: 0; }
+    .hero { padding-block: clamp(3.5rem, 9vw, 7rem) 3rem; }
     h1 {
-      max-width: 820px;
-      margin-bottom: 1.2rem;
-      font-size: clamp(4rem, 11vw, 9.5rem);
-      line-height: .78;
-      letter-spacing: -.085em;
-    }
-    .hero-copy { max-width: 650px; margin: 0; font-size: clamp(1.1rem, 2vw, 1.35rem); }
-    .hero-mark {
-      width: 180px;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      justify-self: end;
-      border: 2px solid var(--ink);
-      border-radius: 50%;
-      background: var(--yellow);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 3.2rem;
-      font-weight: 900;
-      transform: rotate(9deg);
-    }
-
-    section { padding: 4.8rem 0; }
-    .section-heading {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      align-items: end;
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .section-heading .eyebrow { margin-bottom: .35rem; }
-    .section-heading h2 {
       margin: 0;
-      font-size: clamp(3.2rem, 7vw, 6rem);
-      line-height: .9;
-      letter-spacing: -.065em;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -.06em;
     }
-    .section-heading p:last-child { max-width: 430px; margin: 0 0 .35rem; color: var(--muted); }
-
-    .projects { display: grid; gap: 5rem; }
-    .project { padding-top: 1.2rem; border-top: 2px solid var(--ink); }
-    .project-head {
+    main section { padding-block: 1rem 5rem; }
+    .games {
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
-      align-items: start;
-      padding-bottom: 1.4rem;
     }
-    .project-meta { font-size: .76rem; font-weight: 900; letter-spacing: .08em; line-height: 1.4; text-transform: uppercase; }
-    .project-number { color: var(--red); }
-    .project-title h3 {
-      margin: 0 0 .45rem;
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      line-height: .95;
-      letter-spacing: -.055em;
+    .game {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--background);
     }
-    .project-title p { max-width: 700px; margin: 0; color: var(--muted); font-size: 1.05rem; }
-    .project-media { overflow: hidden; border: 2px solid var(--ink); background: #dcd8ca; box-shadow: 10px 10px 0 var(--ink); }
-    .project-media img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
-    .frame { border-top: 2px solid var(--ink); background: #0d0d0c; }
-    .frame iframe { display: block; width: 100%; height: 620px; border: 0; }
-    .frame.match iframe { height: 820px; }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      border: 2px solid var(--ink);
-      padding: .65rem .85rem;
-      background: var(--paper);
-      font-size: .78rem;
-      font-weight: 900;
-      text-decoration: none;
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-    .button:hover { background: var(--yellow); }
+    .game-info { min-height: 145px; padding: 1.5rem; }
+    .game h2 { margin: 0 0 .45rem; font-size: 1.5rem; letter-spacing: -.03em; }
+    .game p { margin: 0; color: var(--muted); }
+    .actions { margin-top: 1rem; }
+    .actions a { font-size: .9rem; }
+    .media { background: #111; }
+    .media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .media iframe { display: block; width: 100%; height: 480px; border: 0; }
 
-    .sketches { padding-top: 1rem; }
-    .sketch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-    .sketch-slot {
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.25rem;
-      border: 2px dashed var(--ink);
-      background: rgba(255,255,255,.22);
-    }
-    .slot-label { color: var(--red); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-    .sketch-slot h3 { margin: 1.5rem 0 .4rem; font-size: 1.8rem; letter-spacing: -.04em; }
-    .sketch-slot p { margin: 0; color: var(--muted); font-size: .95rem; }
-    .slot-screen {
-      min-height: 125px;
-      display: grid;
-      place-items: center;
-      margin-top: 1.2rem;
-      border: 1px solid var(--line);
-      background: repeating-linear-gradient(135deg, transparent, transparent 10px, rgba(23,23,20,.035) 10px, rgba(23,23,20,.035) 20px);
-      color: var(--muted);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    #about { border-top: 2px solid var(--ink); }
-    .about-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(220px, 300px); gap: 2rem; }
-    .about-grid h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .92; letter-spacing: -.06em; }
-    .about-grid p { color: var(--muted); font-size: 1.08rem; }
-    .image-note {
-      align-self: start;
-      border: 2px solid var(--ink);
-      padding: 1rem;
-      background: var(--yellow);
-      font-size: .78rem;
-      line-height: 1.5;
-      transform: rotate(1deg);
-    }
-    footer { border-top: 2px solid var(--ink); padding: 1.5rem 0 2.5rem; font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--border); padding-block: 1.5rem 2rem; color: var(--muted); font-size: .85rem; }
 
     @media (max-width: 760px) {
-      .wrap { width: min(var(--content), calc(100% - 1.5rem)); }
-      .topbar { min-height: 72px; align-items: flex-start; flex-direction: column; justify-content: center; gap: .35rem; padding-block: .8rem; }
-      nav { gap: .9rem; }
-      .hero { min-height: 340px; grid-template-columns: 1fr; padding-block: 3rem; }
-      .hero-mark { width: 90px; font-size: 1.8rem; justify-self: start; }
-      section { padding: 3.5rem 0; }
-      .section-heading, .project-head, .about-grid { grid-template-columns: 1fr; gap: .75rem; }
-      .section-heading h2 { font-size: 3.8rem; }
-      .project-media { box-shadow: 6px 6px 0 var(--ink); }
-      .project-media img { aspect-ratio: 4 / 3; }
-      .frame iframe { height: 520px; }
-      .frame.match iframe { height: 700px; }
-      .projects { gap: 3.5rem; }
-      .sketch-grid { grid-template-columns: 1fr; }
-      .sketch-slot { min-height: 220px; }
+      .wrap { width: min(var(--content), calc(100% - 2rem)); }
+      .games { grid-template-columns: 1fr; gap: 1.25rem; }
+      .game-info { min-height: 0; }
+      .media iframe { height: 420px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -222,107 +86,42 @@
   <header>
     <div class="wrap topbar">
       <a class="brand" href="#home">Lucy Imhoff</a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#sketches">Experiments</a>
-        <a href="#about">About</a>
-      </nav>
+      <nav aria-label="Main navigation"><a href="#games">Games</a></nav>
     </div>
   </header>
 
-  <main id="home">
-    <div class="wrap">
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Game design · Interactive experiments</p>
-          <h1 id="page-title">Making<br>playful things.</h1>
-          <p class="hero-copy">I’m Lucy. I make games and interactive experiments while exploring how playful systems, strange rules, and small decisions come together.</p>
-        </div>
-        <div class="hero-mark" aria-hidden="true">LI</div>
-      </section>
-
-      <section id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <p class="eyebrow">Selected work<br>01—02</p>
-          <h2 id="projects-title">Projects</h2>
-        </div>
-
-        <div class="projects">
-          <article class="project">
-            <div class="project-head">
-              <div class="project-meta"><span class="project-number">01</span><br>Game · Collaboration</div>
-              <div class="project-title">
-                <h3>CityFall</h3>
-                <p>Created with Victoria. Dodge the hazards and get to work on time.</p>
-              </div>
-            </div>
-            <div class="project-media">
-              <img src="Screenshot.png" alt="Screenshot of CityFall">
-              <div class="frame">
-                <iframe src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame" title="Play CityFall" allowfullscreen loading="lazy"></iframe>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project-head">
-              <div class="project-meta"><span class="project-number">02</span><br>Interactive experiment</div>
-              <div class="project-title">
-                <h3>Match</h3>
-                <p>A visual matching sketch made with OpenProcessing. Move slowly and see what changes.</p>
-                <div class="actions">
-                  <a class="button" href="https://openprocessing.org/sketch/2800845" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="project-media">
-              <div class="frame match">
-                <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Explore Match, an OpenProcessing sketch" allowfullscreen loading="lazy"></iframe>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="sketches" class="sketches" aria-labelledby="sketches-title">
-        <div class="section-heading">
-          <p class="eyebrow">In the works<br>03—05</p>
-          <h2 id="sketches-title">More sketches</h2>
-        </div>
-        <div class="sketch-grid" aria-label="Reserved spaces for future OpenProcessing projects">
-          <article class="sketch-slot">
-            <div><span class="slot-label">OpenProcessing · 03</span><h3>Next experiment</h3><p>A spot reserved for another interactive sketch.</p></div>
-            <div class="slot-screen">Sketch embed goes here</div>
-          </article>
-          <article class="sketch-slot">
-            <div><span class="slot-label">OpenProcessing · 04</span><h3>Next experiment</h3><p>A spot reserved for another interactive sketch.</p></div>
-            <div class="slot-screen">Sketch embed goes here</div>
-          </article>
-          <article class="sketch-slot">
-            <div><span class="slot-label">OpenProcessing · 05</span><h3>Next experiment</h3><p>A spot reserved for another interactive sketch.</p></div>
-            <div class="slot-screen">Sketch embed goes here</div>
-          </article>
-        </div>
-      </section>
-
-      <section id="about" aria-labelledby="about-title">
-        <div class="about-grid">
-          <p class="eyebrow">About</p>
-          <div>
-            <h2 id="about-title">Learning<br>by making.</h2>
-            <p>I’m a game design student building a portfolio of projects, prototypes, and creative experiments. This site will keep changing as I make, test, and learn.</p>
-          </div>
-          <aside class="image-note">
-            <strong>Image note</strong><br><br>
-            Some project images came from Google Image Search for student use. I could not verify the original creators or license details, and I’m working to replace them with properly credited or original images.
-          </aside>
-        </div>
-      </section>
+  <main id="home" class="wrap">
+    <div class="hero">
+      <h1>Lucy Imhoff-Portfolio</h1>
     </div>
+
+    <section id="games" class="games" aria-label="Student game projects">
+      <article class="game">
+        <div class="game-info">
+          <h2>CityFall</h2>
+          <p>Created with Victoria. Dodge the hazards and get to work on time.</p>
+        </div>
+        <div class="media">
+          <img src="Screenshot.png" alt="Screenshot of CityFall">
+          <iframe src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame" title="Play CityFall" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="game">
+        <div class="game-info">
+          <h2>Match</h2>
+          <p>A visual matching game made with OpenProcessing.</p>
+          <div class="actions">
+            <a href="https://openprocessing.org/sketch/2800845" target="_blank" rel="noopener noreferrer">Open Match in a new tab</a>
+          </div>
+        </div>
+        <div class="media">
+          <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Play Match" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 Lucy Imhoff · Game design student portfolio</div>
-  </footer>
+  <footer><div class="wrap">Lucy Imhoff</div></footer>
 </body>
 </html>
