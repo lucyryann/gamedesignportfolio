@@ -3,108 +3,252 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101116">
+  <meta name="theme-color" content="#f2efe7">
   <meta name="description" content="Lucy Imhoff's game design student portfolio">
   <title>Lucy Imhoff — Game Design Portfolio</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #101116;
-      --surface: #181a23;
-      --text: #f3f4f8;
-      --muted: #a4a8b8;
-      --accent: #c4f06b;
-      --line: #30323e;
-      --content: 1040px;
+      --paper: #f2efe7;
+      --ink: #171714;
+      --muted: #69685f;
+      --blue: #2d57d2;
+      --red: #e34b35;
+      --yellow: #eedb61;
+      --line: #bbb8ab;
+      --content: 1120px;
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      background:
+        linear-gradient(rgba(23,23,20,.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 28px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
     }
     a { color: inherit; }
-    a:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: min(var(--content), calc(100% - 2.5rem)); margin-inline: auto; }
+    a:focus-visible, iframe:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
 
     header {
-      border-bottom: 1px solid var(--line);
+      border-bottom: 2px solid var(--ink);
     }
     .topbar {
-      min-height: 76px;
-      display: flex;
+      min-height: 82px;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
+      gap: 2rem;
     }
-    .brand { font-weight: 750; text-decoration: none; letter-spacing: -0.03em; }
-    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-    nav a { color: var(--muted); font-size: 0.95rem; text-decoration: none; }
-    nav a:hover { color: var(--accent); }
+    .brand {
+      display: inline-block;
+      width: fit-content;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -0.04em;
+      transform: rotate(-1deg);
+    }
+    nav { display: flex; gap: 1.8rem; }
+    nav a {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+    nav a:hover { color: var(--blue); }
 
-    .hero { padding: clamp(4rem, 11vw, 8rem) 0 5rem; }
-    .eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 760px) 1fr;
+      align-content: center;
+      gap: 2rem;
+      border-bottom: 2px solid var(--ink);
+    }
+    .kicker {
+      margin: 0 0 1.2rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
-      max-width: 850px;
-      margin-bottom: 1rem;
-      font-size: clamp(2.8rem, 8vw, 6.3rem);
-      line-height: 0.98;
-      letter-spacing: -0.065em;
+      max-width: 760px;
+      margin-bottom: 1.4rem;
+      font-size: clamp(4.6rem, 10.5vw, 8.8rem);
+      line-height: .79;
+      letter-spacing: -.075em;
+      font-weight: 700;
     }
-    .hero p { max-width: 620px; color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.3rem); }
-    .hero .intro { margin-bottom: 2rem; }
+    h1 em {
+      display: inline-block;
+      color: var(--blue);
+      font-style: italic;
+      font-weight: 400;
+      transform: rotate(-2deg);
+    }
+    .hero-copy {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+      line-height: 1.45;
+    }
+    .hero-mark {
+      align-self: end;
+      justify-self: end;
+      width: 150px;
+      aspect-ratio: 1;
+      margin-bottom: 3rem;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .78rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(8deg);
+    }
+
+    section { padding: 4.8rem 0; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1rem;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: .9;
+      letter-spacing: -.065em;
+    }
+    .section-heading p {
+      max-width: 430px;
+      margin: 0 0 .35rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .projects { display: grid; gap: 5rem; }
+    .project {
+      border-top: 2px solid var(--ink);
+      padding-top: 1.2rem;
+    }
+    .project-head {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding-bottom: 1.4rem;
+    }
+    .project-meta {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .project-number { color: var(--red); }
+    .project-title h3 {
+      margin: 0 0 .45rem;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+    .project-title p { max-width: 700px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .project-media {
+      border: 2px solid var(--ink);
+      background: #dcd8ca;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+    .project-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      object-fit: cover;
+    }
+    .frame { border-top: 2px solid var(--ink); background: #0d0d0c; }
+    .frame iframe { display: block; width: 100%; height: 620px; border: 0; }
+    .frame.match iframe { height: 820px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
     .button {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.1rem;
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      color: var(--accent);
-      font-weight: 700;
+      border: 2px solid var(--ink);
+      padding: .65rem .85rem;
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .78rem;
+      font-weight: 900;
       text-decoration: none;
+      box-shadow: 4px 4px 0 var(--ink);
     }
-    .button:hover { background: var(--accent); color: var(--bg); }
+    .button:hover { background: var(--yellow); }
 
-    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
-    .section-heading { margin-bottom: 2rem; }
-    .section-heading h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.045em; }
-    .section-heading p { max-width: 600px; margin: 0.5rem 0 0; color: var(--muted); }
-    .projects { display: grid; gap: 2rem; }
-    .project {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      background: var(--surface);
+    #about { border-top: 2px solid var(--ink); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) minmax(220px, 300px);
+      gap: 2rem;
     }
-    .project-art { display: block; width: 100%; aspect-ratio: 1.21; object-fit: cover; background: #22242d; }
-    .project-copy { padding: clamp(1.25rem, 4vw, 2rem); }
-    .project-label { margin-bottom: 0.5rem; color: var(--accent); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
-    .project h3 { margin-bottom: 0.35rem; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.035em; }
-    .project-copy > p { max-width: 680px; color: var(--muted); }
-    .project-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-    .frame { overflow: hidden; border-top: 1px solid var(--line); background: #0b0c10; }
-    .frame iframe { display: block; width: 100%; height: 600px; border: 0; }
-    .frame.match iframe { height: 800px; }
-    .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr); gap: 3rem; }
-    .about-grid p { color: var(--muted); }
-    .note { padding: 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); font-size: 0.92rem; }
-    footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    .about-grid h2 {
+      margin: 0;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      line-height: .92;
+      letter-spacing: -.06em;
+    }
+    .about-grid p { color: var(--muted); font-size: 1.08rem; }
+    .note {
+      border: 2px solid var(--ink);
+      padding: 1rem;
+      background: var(--yellow);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .78rem;
+      line-height: 1.5;
+      transform: rotate(1deg);
+    }
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 1.5rem 0 2.5rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
 
-    @media (max-width: 650px) {
+    @media (max-width: 760px) {
       .wrap { width: min(var(--content), calc(100% - 1.5rem)); }
-      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding: 1rem 0; gap: 0.5rem; }
-      nav { gap: 1rem; }
-      .hero { padding: 4rem 0 3.5rem; }
+      .topbar { min-height: 72px; }
+      nav { gap: .9rem; }
+      .hero { min-height: 470px; grid-template-columns: 1fr; }
+      .hero-mark { display: none; }
+      h1 { font-size: clamp(4.2rem, 20vw, 7rem); }
       section { padding: 3.5rem 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .section-heading, .project-head, .about-grid { grid-template-columns: 1fr; gap: .75rem; }
+      .section-heading h2 { font-size: 3.8rem; }
+      .project-media { box-shadow: 6px 6px 0 var(--ink); }
+      .project-media img { aspect-ratio: 4 / 3; }
       .frame iframe { height: 520px; }
       .frame.match iframe { height: 700px; }
+      .projects { gap: 3.5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -124,44 +268,53 @@
 
   <main id="home">
     <div class="wrap">
-      <section class="hero" style="border-top: 0">
-        <div class="eyebrow">Game design student · Project portfolio</div>
-        <h1>Small worlds.<br>Big ideas.</h1>
-        <p class="intro">Hi, I’m Lucy. This is a collection of games and interactive experiments I’ve made while exploring game design, playful systems, and new ideas.</p>
-        <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      <section class="hero">
+        <div>
+          <p class="kicker">Game design student · Portfolio 2026</p>
+          <h1>Small worlds,<br><em>big ideas.</em></h1>
+          <p class="hero-copy">I’m Lucy. These are games and interactive experiments made while learning how playful systems, strange rules, and small decisions come together.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">Try<br>something<br>new</div>
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-heading">
-          <div class="eyebrow">Selected work</div>
+          <p class="kicker">Selected work<br>01—02</p>
           <h2 id="projects-title">Projects</h2>
-          <p>Playable projects and experiments. Select a game below to try it.</p>
         </div>
 
         <div class="projects">
           <article class="project">
-            <img class="project-art" src="Screenshot.png" alt="Screenshot of CityFall">
-            <div class="project-copy">
-              <div class="project-label">Game · Collaboration</div>
-              <h3>CityFall</h3>
-              <p>Created with Victoria. Avoid obstacles and get to work on time.</p>
+            <div class="project-head">
+              <div class="project-meta"><span class="project-number">01</span><br>Game · Collaboration</div>
+              <div class="project-title">
+                <h3>CityFall</h3>
+                <p>Created with Victoria. Dodge the hazards and get to work on time.</p>
+              </div>
             </div>
-            <div class="frame">
-              <iframe src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame" title="Play CityFall" allowfullscreen loading="lazy"></iframe>
+            <div class="project-media">
+              <img src="Screenshot.png" alt="Screenshot of CityFall">
+              <div class="frame">
+                <iframe src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame" title="Play CityFall" allowfullscreen loading="lazy"></iframe>
+              </div>
             </div>
           </article>
 
           <article class="project">
-            <div class="project-copy">
-              <div class="project-label">Interactive experiment</div>
-              <h3>Match</h3>
-              <p>An interactive sketch made with OpenProcessing.</p>
-              <div class="project-actions">
-                <a class="button" href="https://openprocessing.org/sketch/2800845" target="_blank" rel="noopener noreferrer">Open sketch in a new tab</a>
+            <div class="project-head">
+              <div class="project-meta"><span class="project-number">02</span><br>Interactive experiment</div>
+              <div class="project-title">
+                <h3>Match</h3>
+                <p>A visual matching sketch made with OpenProcessing. Move slowly and see what changes.</p>
+                <div class="actions">
+                  <a class="button" href="https://openprocessing.org/sketch/2800845" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>
+                </div>
               </div>
             </div>
-            <div class="frame match">
-              <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Explore Match, an OpenProcessing sketch" allowfullscreen loading="lazy"></iframe>
+            <div class="project-media">
+              <div class="frame match">
+                <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Explore Match, an OpenProcessing sketch" allowfullscreen loading="lazy"></iframe>
+              </div>
             </div>
           </article>
         </div>
@@ -169,14 +322,14 @@
 
       <section id="about" aria-labelledby="about-title">
         <div class="about-grid">
+          <p class="kicker">About</p>
           <div>
-            <div class="eyebrow">A little about me</div>
-            <h2 id="about-title">Learning by making</h2>
-            <p>I’m a game design student building a portfolio of projects, prototypes, and creative experiments. This site will grow as I keep making, testing, and learning.</p>
+            <h2 id="about-title">Learning<br>by making.</h2>
+            <p>I’m a game design student building a portfolio of projects, prototypes, and creative experiments. This site will keep changing as I make, test, and learn.</p>
           </div>
           <aside class="note">
-            <strong>Image note</strong><br>
-            Some images used in my OpenProcessing projects were found through Google Search for student-project use. Their original creators and license details could not be verified. I’m working to verify, replace, or properly credit these images.
+            <strong>Image note</strong><br><br>
+            Some project images came from Google Image Search for student use. I could not verify the original creators or license details, and I’m working to replace them with properly credited or original artwork.
           </aside>
         </div>
       </section>
