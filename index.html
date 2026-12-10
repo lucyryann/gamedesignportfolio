@@ -3,84 +3,184 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio-Lucy Imhoff</title>
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Lucy Imhoff's game design student portfolio: playable projects, experiments, and work in progress.">
+  <title>Lucy Imhoff — Game Design Portfolio</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101116;
+      --surface: #181a23;
+      --text: #f3f4f8;
+      --muted: #a4a8b8;
+      --accent: #c4f06b;
+      --line: #30323e;
+      --content: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: #101116;
-      color: #f3f4f8;
-      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
+    a { color: inherit; }
+    a:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--content), calc(100% - 2.5rem)); margin-inline: auto; }
 
-    main {
-      width: min(621px, calc(100% - 2rem));
-      margin: 2rem auto;
+    header {
+      border-bottom: 1px solid var(--line);
     }
-
-    img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 621 / 513;
-      object-fit: cover;
-      margin-bottom: 1rem;
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
+    .brand { font-weight: 750; text-decoration: none; letter-spacing: -0.03em; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    nav a { color: var(--muted); font-size: 0.95rem; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
 
+    .hero { padding: clamp(4rem, 11vw, 8rem) 0 5rem; }
+    .eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
     h1 {
-      margin: 0 0 0.5rem;
+      max-width: 850px;
+      margin-bottom: 1rem;
+      font-size: clamp(2.8rem, 8vw, 6.3rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
     }
-
-    p {
-      color: #a4a8b8;
-      margin: 0 0 1.5rem;
+    .hero p { max-width: 620px; color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.3rem); }
+    .hero .intro { margin-bottom: 2rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
     }
+    .button:hover { background: var(--accent); color: var(--bg); }
 
-    .frame {
-      width: 100%;
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    .section-heading { margin-bottom: 2rem; }
+    .section-heading h2 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.045em; }
+    .section-heading p { max-width: 600px; margin: 0.5rem 0 0; color: var(--muted); }
+    .projects { display: grid; gap: 2rem; }
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
     }
+    .project-art { display: block; width: 100%; aspect-ratio: 1.21; object-fit: cover; background: #22242d; }
+    .project-copy { padding: clamp(1.25rem, 4vw, 2rem); }
+    .project-label { margin-bottom: 0.5rem; color: var(--accent); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+    .project h3 { margin-bottom: 0.35rem; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.035em; }
+    .project-copy > p { max-width: 680px; color: var(--muted); }
+    .frame { overflow: hidden; border-top: 1px solid var(--line); background: #0b0c10; }
+    .frame iframe { display: block; width: 100%; height: 600px; border: 0; }
+    .frame.match iframe { height: 500px; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr); gap: 3rem; }
+    .about-grid p { color: var(--muted); }
+    .note { padding: 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); color: var(--muted); font-size: 0.92rem; }
+    footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 
-    .frame iframe {
-      width: 100%;
-      height: 600px;
-      border: 0;
-      display: block;
+    @media (max-width: 650px) {
+      .wrap { width: min(var(--content), calc(100% - 1.5rem)); }
+      .topbar { align-items: flex-start; flex-direction: column; justify-content: center; padding: 1rem 0; gap: 0.5rem; }
+      nav { gap: 1rem; }
+      .hero { padding: 4rem 0 3.5rem; }
+      section { padding: 3.5rem 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .frame iframe { height: 520px; }
+      .frame.match iframe { height: 440px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <img src="Screenshot.png" alt="Screenshot of CityFall">
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home">Lucy Imhoff</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
 
-    <h1>CityFall by Lucy and Victoria</h1>
-    <p>
-      Avoid Obstacles and Get to Work on Time!
-    </p>
+  <main id="home">
+    <div class="wrap">
+      <section class="hero" style="border-top: 0">
+        <div class="eyebrow">Game design student · Project portfolio</div>
+        <h1>Small worlds.<br>Big ideas.</h1>
+        <p class="intro">Hi, I’m Lucy. This is a collection of games and interactive experiments I’ve made while exploring game design, playful systems, and new ideas.</p>
+        <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      </section>
 
-    <div class="frame">
-      <iframe
-        src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame"
-        title="CityFall"
-        allowfullscreen
-      ></iframe>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div class="eyebrow">Selected work</div>
+          <h2 id="projects-title">Projects</h2>
+          <p>Playable projects and experiments. Select a game below to try it.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <img class="project-art" src="Screenshot.png" alt="Screenshot of CityFall">
+            <div class="project-copy">
+              <div class="project-label">Game · Collaboration</div>
+              <h3>CityFall</h3>
+              <p>Created with Victoria. Avoid obstacles and get to work on time.</p>
+            </div>
+            <div class="frame">
+              <iframe src="https://www.lexaloffle.com/bbs/widget.php?pid=cityfallgame" title="Play CityFall" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-copy">
+              <div class="project-label">Interactive experiment</div>
+              <h3>Match</h3>
+              <p>An interactive sketch made with OpenProcessing.</p>
+            </div>
+            <div class="frame match">
+              <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Explore Match, an OpenProcessing sketch" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="about-grid">
+          <div>
+            <div class="eyebrow">A little about me</div>
+            <h2 id="about-title">Learning by making</h2>
+            <p>I’m a game design student building a portfolio of projects, prototypes, and creative experiments. This site will grow as I keep making, testing, and learning.</p>
+          </div>
+          <aside class="note">
+            <strong>Image note</strong><br>
+            Some images used in my OpenProcessing projects were found through Google Search for student-project use. Their original creators and license details could not be verified. I’m working to verify, replace, or properly credit these images.
+          </aside>
+        </div>
+      </section>
     </div>
   </main>
+
+  <footer>
+    <div class="wrap">© 2026 Lucy Imhoff · Game design student portfolio</div>
+  </footer>
 </body>
 </html>
-
-
-    <h2>Match</h2>
-    <div class="frame">
-      <iframe
-        src="https://openprocessing.org/sketch/2800845/embed/" width="400" height="400"
-        title="Match"
-        allowfullscreen
-      ></iframe>
-    </div>
-
-    <h2>Image Credits</h2>
-    <p>
-      <strong>Image note:</strong> Some images used in my OpenProcessing
-  projects were found through Google Search for use in student projects.
-  The original creators and license details could not be verified.
-  These images may be replaced in future revisions.
-    </p>
-  </main>
