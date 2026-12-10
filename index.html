@@ -1,5 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
+<style>
+  :root {
+    --ink: #171717;
+    --muted: #686868;
+    --line: #dddddd;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  header,
+  .hero,
+  .project,
+  #about,
+  footer {
+    border-color: var(--line) !important;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.04em;
+  }
+
+  h1 em,
+  .hero-mark,
+  .note {
+    display: none;
+  }
+
+  .project-media,
+  .button,
+  .frame {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  .project-media {
+    background: #ffffff;
+  }
+
+  .project-meta,
+  .project-title p,
+  .hero-copy,
+  .section-heading p,
+  .about-grid p,
+  footer {
+    color: var(--muted);
+  }
+
+  .project-number {
+    color: var(--ink);
+  }
+
+  .button {
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .button:hover {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  section {
+    padding-block: 56px;
+  }
+
+  .projects {
+    gap: 48px;
+  }
+</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
