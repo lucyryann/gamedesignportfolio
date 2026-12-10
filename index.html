@@ -1,85 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<style>
-  :root {
-    --ink: #171717;
-    --muted: #686868;
-    --line: #dddddd;
-  }
-
-  body {
-    background: #ffffff !important;
-    color: var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  header,
-  .hero,
-  .project,
-  #about,
-  footer {
-    border-color: var(--line) !important;
-  }
-
-  .hero {
-    min-height: 380px;
-  }
-
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.04em;
-  }
-
-  h1 em,
-  .hero-mark,
-  .note {
-    display: none;
-  }
-
-  .project-media,
-  .button,
-  .frame {
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    box-shadow: none;
-  }
-
-  .project-media {
-    background: #ffffff;
-  }
-
-  .project-meta,
-  .project-title p,
-  .hero-copy,
-  .section-heading p,
-  .about-grid p,
-  footer {
-    color: var(--muted);
-  }
-
-  .project-number {
-    color: var(--ink);
-  }
-
-  .button {
-    background: #ffffff;
-    box-shadow: none;
-  }
-
-  .button:hover {
-    background: var(--ink);
-    color: #ffffff;
-  }
-
-  section {
-    padding-block: 56px;
-  }
-
-  .projects {
-    gap: 48px;
-  }
-</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,9 +34,7 @@
     a:focus-visible, iframe:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     .wrap { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
 
-    header {
-      border-bottom: 2px solid var(--ink);
-    }
+    header { border-bottom: 2px solid var(--ink); }
     .topbar {
       min-height: 82px;
       display: grid;
@@ -145,11 +63,9 @@
     nav a:hover { color: var(--blue); }
 
     .hero {
-      min-height: 520px;
+      min-height: 380px;
       display: grid;
-      grid-template-columns: minmax(0, 760px) 1fr;
       align-content: center;
-      gap: 2rem;
       border-bottom: 2px solid var(--ink);
     }
     .kicker {
@@ -161,45 +77,11 @@
       text-transform: uppercase;
     }
     h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 760px;
-      margin-bottom: 1.4rem;
-      font-size: clamp(4.6rem, 10.5vw, 8.8rem);
-      line-height: .79;
-      letter-spacing: -.075em;
-      font-weight: 700;
-    }
-    h1 em {
-      display: inline-block;
-      color: var(--blue);
-      font-style: italic;
-      font-weight: 400;
-      transform: rotate(-2deg);
-    }
     .hero-copy {
       max-width: 650px;
       margin: 0;
       font-size: clamp(1.15rem, 2.2vw, 1.42rem);
       line-height: 1.45;
-    }
-    .hero-mark {
-      align-self: end;
-      justify-self: end;
-      width: 150px;
-      aspect-ratio: 1;
-      margin-bottom: 3rem;
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      background: var(--yellow);
-      display: grid;
-      place-items: center;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: .78rem;
-      font-weight: 900;
-      line-height: 1.15;
-      text-align: center;
-      text-transform: uppercase;
-      transform: rotate(8deg);
     }
 
     section { padding: 4.8rem 0; }
@@ -318,9 +200,7 @@
       .wrap { width: min(var(--content), calc(100% - 1.5rem)); }
       .topbar { min-height: 72px; }
       nav { gap: .9rem; }
-      .hero { min-height: 470px; grid-template-columns: 1fr; }
-      .hero-mark { display: none; }
-      h1 { font-size: clamp(4.2rem, 20vw, 7rem); }
+      .hero { min-height: 300px; }
       section { padding: 3.5rem 0; }
       .section-heading, .project-head, .about-grid { grid-template-columns: 1fr; gap: .75rem; }
       .section-heading h2 { font-size: 3.8rem; }
@@ -349,12 +229,7 @@
   <main id="home">
     <div class="wrap">
       <section class="hero">
-        <div>
-          <p class="kicker">Game design student · Portfolio 2026</p>
-          <h1>Small worlds,<br><em>big ideas.</em></h1>
-          <p class="hero-copy">I’m Lucy. These are games and interactive experiments made while learning how playful systems, strange rules, and small decisions come together.</p>
-        </div>
-        <div class="hero-mark" aria-hidden="true">Try<br>something<br>new</div>
+        <p class="hero-copy">I’m Lucy. These are games and interactive experiments made while learning how playful systems, strange rules, and small decisions come together.</p>
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
