@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fff">
   <meta name="description" content="Lucy Imhoff's student game portfolio.">
   <title>Lucy Imhoff-Portfolio</title>
   <style>
@@ -52,8 +52,8 @@
     main section { padding-block: 1rem 5rem; }
     .games {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem;
+      grid-template-columns: 1fr;
+      gap: 4rem;
     }
     .game {
       min-width: 0;
@@ -71,13 +71,32 @@
     .media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
     .media iframe { display: block; width: 100%; height: 480px; border: 0; }
 
+    .placeholder-media {
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .image-note {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      color: var(--muted);
+      background: var(--surface);
+      margin-top: 4rem;
+      font-size: .85rem;
+    }
+
     footer { border-top: 1px solid var(--border); padding-block: 1.5rem 2rem; color: var(--muted); font-size: .85rem; }
 
     @media (max-width: 760px) {
       .wrap { width: min(var(--content), calc(100% - 2rem)); }
-      .games { grid-template-columns: 1fr; gap: 1.25rem; }
+      .games { gap: 2.5rem; }
       .game-info { min-height: 0; }
       .media iframe { height: 420px; }
+      .placeholder-media { min-height: 220px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -119,7 +138,28 @@
           <iframe src="https://openprocessing.org/sketch/2800845/embed/" title="Play Match" allowfullscreen loading="lazy"></iframe>
         </div>
       </article>
+
+      <article class="game">
+        <div class="game-info">
+          <h2>Placeholder 1</h2>
+          <p>More work coming soon.</p>
+        </div>
+        <div class="placeholder-media" aria-label="Placeholder project image">Coming soon</div>
+      </article>
+
+      <article class="game">
+        <div class="game-info">
+          <h2>Placeholder 2</h2>
+          <p>More work coming soon.</p>
+        </div>
+        <div class="placeholder-media" aria-label="Placeholder project image">Coming soon</div>
+      </article>
     </section>
+
+    <aside class="image-note">
+      <strong>Image note</strong><br><br>
+      Some project images came from Google Image Search for student use. I could not verify the original creators or license details, and I’m working to replace them with properly credited or original artwork.
+    </aside>
   </main>
 
   <footer><div class="wrap">Lucy Imhoff</div></footer>
