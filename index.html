@@ -70,6 +70,7 @@
     .media { background: #111; }
     .media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
     .media iframe { display: block; width: 100%; height: 480px; border: 0; }
+    .media iframe[src*="openprocessing.org"] { height: 720px; }
 
     .placeholder-media {
       min-height: 400px;
@@ -96,6 +97,7 @@
       .games { gap: 2.5rem; }
       .game-info { min-height: 0; }
       .media iframe { height: 420px; }
+      .media iframe[src*="openprocessing.org"] { height: 640px; }
       .placeholder-media { min-height: 400px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
